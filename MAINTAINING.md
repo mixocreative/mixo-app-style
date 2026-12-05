@@ -1,6 +1,6 @@
 # Maintaining mixo-app-style
 
-Five design files, a wordmark generator and a skill. There is no build and no test runner. `tokens.css` is the
+Five design files, a language module (`locale.ts`), a wordmark generator and a skill. There is no build and no test runner. `tokens.css` is the
 single source of truth for type, geometry and density, and it names the colour ROLES; it holds no colour value
 (owner, 2026-12-05: "do not fix the color, should not be set only dark or light"). Every Mixo app copies it, so a
 change here is a decision about every app.
