@@ -156,6 +156,21 @@ Lay users first.
   about to be removed = `--signal`, a zone = `--selected`. One colour, one meaning. Mark the whole object (the whole
   support body), not a dot near it.
 
+## Language
+
+Every Mixo app ships en, zh-Hant and ja, and picks the language the same way. Copy `locale.ts`; do not re-derive it.
+
+- **Detect** from the browser's preferred languages, **in order** (`navigator.languages`, not only
+  `navigator.language`): the first one the app has wins. A French-first browser that also lists zh-TW gets zh-Hant.
+- **Any Chinese is Traditional Chinese** (`zh`, `zh-CN`, `zh-TW`, `zh-HK` -> `zh-Hant`). Japanese -> `ja`.
+- **English is the fallback** when none of the preferred languages is one the app has.
+- **Save only a pick.** The language is stored (`<app>-locale-v1` in localStorage, try/catch guarded) only in the
+  language menu's change handler. A detected language is never saved, so it is detected again on every load and
+  follows the browser. Trap: a state subscriber that writes the language saves the detected one on the first visit,
+  and the browser language is never read again.
+- **Apply** to `document.documentElement.lang` too (screen readers and the zh/ja font choice in `--font-ui-zh` read it).
+- The language picker sits in the header; its option labels are each language's own name (English, 繁體中文, 日本語).
+
 ## New app
 
 1. Copy `tokens.css`, then write the app's palette (start from `palette.example.css`; fill every role in every scheme
@@ -165,7 +180,7 @@ Lay users first.
 3. Make the wordmark with `wordmark/make_wordmark.py <Name>`; put it in the header in `.app-logo`.
 4. Use `base.css` classes: the keys table above, `.segmented`, `.panel-title`, `.field-row` + `.number`, `.check`,
    `details/summary`, `.list li.selected/.current`, `.note`, `.progress-*`, `.title`, `.num`, `header`, `footer`.
-5. Labels must fit in en / ja / zh-Hant; long labels wrap the value to its own line, never clip.
+5. Copy `locale.ts` for the language rule ("Language"). Labels must fit in en / ja / zh-Hant; long labels wrap the value to its own line, never clip.
 6. **Unit labels (`.number small`) size to their text, never to a fixed width.** `.number` is a flex row, so a
    `width` there is a basis `flex-shrink` can squeeze further - which is how a 16px unit box clipped `mm` (20.4px) and
    cut `mm/s` down to `mm/` in every app that copied this file. The rule is `flex: none` + `white-space: nowrap`,
@@ -210,6 +225,8 @@ Keep the old look as **Original**; add **New** = this style.
 | Shift/Alt+drag as the only way to select | a visible tool key; drag from the object |
 | "Brush" for both painting and selecting | Paint/Erase for surfaces, Select/Drag over for picking |
 | A fixed `width` on a unit label | `flex: none` + `nowrap`, `min-width: 2em` |
+| Saving the detected language on first load | save only in the language menu's change handler (`locale.ts`) |
+| Reading only `navigator.language` | walk `navigator.languages` in order (`pickLocale`) |
 | A selector list ending in a comma | it swallows the next rule; delete the comma |
 
 Preview of the components in both schemes: open `preview.html` and use its System / Light / Dark switch.

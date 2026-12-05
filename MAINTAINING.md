@@ -10,6 +10,7 @@ change here is a decision about every app.
 - `tokens.css`: type faces, the three text styles, geometry, density, and the role list in its header comment.
 - `palette.example.css`: one palette, light and dark. An example; apps write their own.
 - `base.css`: components. Role tokens only: a colour literal here is a bug (it is right in one scheme only).
+- `locale.ts`: the language rule, framework-free TypeScript. Apps copy it; `SKILL.md` "Language" states the same rule in words, so change both together.
 - `preview.html`: all components together, with a System / Light / Dark switch. The only visual check there is.
 - `wordmark/make_wordmark.py`: the wordmark rule as code. `emblem.svg` is its input; `mixodental.svg` an example.
 - `SKILL.md`: the rules an agent follows; keep it in step with the CSS files and the generator.

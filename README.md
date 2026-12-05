@@ -11,6 +11,7 @@ and Codex.
 | `tokens.css` | Type, text styles, geometry, density, and the list of colour roles. No colour values |
 | `palette.example.css` | One palette, light and dark, to start from. An example, not the rule |
 | `base.css` | Components (keys, segmented, panels, fields, lists, header, footer), role tokens only |
+| `locale.ts` | The app language rule: detect from the browser's languages in order, any zh -> zh-Hant, English fallback, save only a pick |
 | `preview.html` | Every component on one page, with a System / Light / Dark switch |
 | `wordmark/make_wordmark.py` | Makes an app's wordmark: emblem + `mixo` upright + the name in italic, outlined |
 | `wordmark/emblem.svg` | The Mixo emblem the generator puts first |
