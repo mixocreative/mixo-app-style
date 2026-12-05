@@ -1,0 +1,82 @@
+/* Mixo app style - AN EXAMPLE PALETTE, light and dark. Not the rule: the rule is the role list in tokens.css.
+ *
+ * Copy it as the app's own palette and change any value; keep every role filled in every scheme the app ships.
+ * Light comes from mixoDental's instrument theme (deep indigo ink, a teal accent, one red for alerts). Dark is
+ * the same roles turned over: the surfaces go dark, ink goes light, and the accents lift so they still read.
+ *
+ * Scheme choice: the reader's system setting by default; `<html data-scheme="light|dark">` overrides it (a switch
+ * in the app writes that attribute). An app that ships one scheme only deletes the other block AND says so in its
+ * `color-scheme` (tokens.css sets `light dark`).
+ */
+:root, :root[data-scheme='light'] {
+  --paper: #eef2f2;
+  --surface: #ffffff;
+  --sunken: #dde6e6;
+  --line: #cbd9da;
+  --line-strong: #93aaac;
+  --ink: #17334e;
+  --muted: #5a6f7c;
+  --primary: #17334e;
+  --primary-hover: #214b6e;
+  --primary-ink: #ffffff;
+  --accent: #2a8c99;
+  --accent-strong: #1f6e79;
+  --accent-soft: #7cc7c4;
+  --selected: #244e86;
+  --note: #e8e2c8;
+  --signal: #c8372d;
+  --brand: #0d6579;
+  --warning: #a96f12;
+  --success: #4f8f6b;
+  --info: var(--selected);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-scheme='light']) {
+    --paper: #0f1c26;
+    --surface: #162733;
+    --sunken: #1d3240;
+    --line: #2a4352;
+    --line-strong: #4d6878;
+    --ink: #e4eef0;
+    --muted: #93a8b3;
+    --primary: #d7e7ec;
+    --primary-hover: #ffffff;
+    --primary-ink: #0f1c26;
+    --accent: #4fb3bf;
+    --accent-strong: #7fd0d8;
+    --accent-soft: #2d6f73;
+    --selected: #6e9bd8;
+    --note: #3a3626;
+    --signal: #ff6b5e;
+    --brand: #5cc3d6;
+    --warning: #e0a845;
+    --success: #6fbf8f;
+    --info: var(--selected);
+  }
+}
+
+/* The same dark set, chosen by the app's own switch. Kept in step with the block above by hand: two copies,
+   because a media query cannot be shared with an attribute selector without a build step. */
+:root[data-scheme='dark'] {
+  --paper: #0f1c26;
+  --surface: #162733;
+  --sunken: #1d3240;
+  --line: #2a4352;
+  --line-strong: #4d6878;
+  --ink: #e4eef0;
+  --muted: #93a8b3;
+  --primary: #d7e7ec;
+  --primary-hover: #ffffff;
+  --primary-ink: #0f1c26;
+  --accent: #4fb3bf;
+  --accent-strong: #7fd0d8;
+  --accent-soft: #2d6f73;
+  --selected: #6e9bd8;
+  --note: #3a3626;
+  --signal: #ff6b5e;
+  --brand: #5cc3d6;
+  --warning: #e0a845;
+  --success: #6fbf8f;
+  --info: var(--selected);
+}

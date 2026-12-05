@@ -1,62 +1,76 @@
-/* Mixo app style — tokens. Paper, warm grey ink, hairlines, kraft, one red. Flat. Dense.
-   Source: mixosupports/src/styles.css palette at the Dense density (22px rows, 11.5px text).
-   Drop in as-is for a new app, or scope under :root[data-ui-style="new"] to sit beside an
-   existing look (see SKILL.md "Adding to an existing app"). */
+/* Mixo app style - tokens: type, text styles, geometry, density. NO COLOUR VALUES.
+ *
+ * Owner, 2026-12-05: the style must not fix the colours, and must not be light-only or dark-only. So this file
+ * names no colour at all. Colour is a set of ROLES (listed below) and each app fills them in its own palette file,
+ * for a light scheme, a dark scheme, or both. `palette.example.css` is one such palette, light and dark, to start
+ * from or to read; it is an example, not the rule.
+ *
+ * Load order in an app: tokens.css -> the app's palette -> base.css.
+ *
+ * THE COLOUR ROLES every palette must set (base.css reads only these):
+ *   --paper --surface --sunken          the three surfaces: app body, raised (keys, popovers, screens), hover/selected
+ *   --line --line-strong                hairlines
+ *   --ink --muted                       text and the pressed/checked fill; captions, units, disabled
+ *   --primary --primary-hover           the one main action of a step (Next, OK, Done): a filled key
+ *   --primary-ink                       the text on a --primary fill
+ *   --accent                            engaged, active, in range, meters, focus ring: marks and fills
+ *   --accent-strong                     the accent deep enough to read as a word; the way-back key's fill
+ *   --accent-soft                       a quiet range band; the engaged segment's underline
+ *   --selected                          a chosen row, a zone, the second action
+ *   --note                              the background of a note that says why something is held
+ *   --signal                            alerts only: a problem, or an action that cannot be undone
+ *   --brand                             the wordmark and nothing else
+ *   --warning --success --info          status dots and icons; the word carries the meaning
+ */
 :root {
-  /* Surfaces: three visible steps only. */
-  --paper:   #f4f2ed;   /* app + panel background */
-  --surface: #fbfaf7;   /* raised: buttons, segmented trough, popovers */
-  --sunken:  #ebe8e1;   /* hover, selected row */
-  --viewport-bg: #e9e6df;
+  /* ---- Faces (SKILL.md "Fonts"). Bundle the Latin faces; CJK comes from the reader's machine. ---------------- */
+  --font-ui: 'Atkinson Hyperlegible Next', 'Hiragino Sans', 'Yu Gothic UI', 'Yu Gothic', 'Meiryo', 'Noto Sans JP', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  --font-ui-ja: 'Atkinson Hyperlegible Next', 'Hiragino Sans', 'Yu Gothic UI', 'Yu Gothic', 'Meiryo', 'Noto Sans JP', sans-serif;
+  /* Traditional Chinese names its own faces first: falling through to a Japanese face draws Japanese kanji forms. */
+  --font-ui-zh: 'Atkinson Hyperlegible Next', 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', sans-serif;
+  /* The title face. A family with ONE weight sitting early in a stack makes every heading in that language light,
+     because the browser picks the family first and the weight second: keep faces that carry a bold ahead. */
+  --font-title: 'Roboto Mono', 'Noto Serif JP', 'Hiragino Mincho ProN', 'Shippori Mincho B1', 'MS PMincho', 'Noto Serif TC', monospace;
+  --font-title-ja: 'Roboto Mono', 'Noto Serif JP', 'Hiragino Mincho ProN', 'Shippori Mincho B1', 'MS PMincho', monospace;
+  --font-title-zh: 'Roboto Mono', 'Noto Serif TC', 'Songti TC', 'PMingLiU', monospace;
+  /* Every number, measurement and ID: machine type with tabular figures, so a column of them lines up. */
+  --font-number: 'Roboto Mono', ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', monospace;
 
-  /* Lines */
-  --line:        #dcd7cd;
-  --line-strong: #c4bdb0;
+  /* ---- The three text styles (SKILL.md "Text styles") --------------------------------------------------------- */
+  --title-size: 30px;                         /* 1. TITLE: one per screen, never uppercased, never tracked */
+  --title-track: -.01em;
+  --screen-heading-size: clamp(28px, 5.5vw, 76px);
+  --h1-size: 13px;                            /* 2. HEADER: the app, a screen, a group, a field label */
+  --h2-size: 12px;
+  --h3-size: 11px;
+  --label-size: 10.5px;
+  --label-track: .14em;                       /* only the panel title bar is tracked caps */
+  --body-size: 12.5px;                        /* 3. CONTENT: sentence case */
+  --body-line: 1.65;
+  --small-size: 11.5px;
+  --key-size: 11.5px;                         /* the word on a key: weight 600, tracked .02em */
 
-  /* Ink */
-  --ink:   #3b3631;     /* text, pressed/checked fill */
-  --muted: #8a847a;     /* captions, units, disabled */
-  --kraft: #b59f78;     /* rare warm detail (badges, drop zones) */
+  /* ---- Geometry ----------------------------------------------------------------------------------------------- */
+  --radius: 0px;                              /* plates, panels, bands, the way-back key: square */
+  --radius-key: 3px;                          /* keys and chips: the small round of an instrument key */
+  --dur: .12s;
 
-  /* The one accent */
-  --red:       #7f0019;
-  --red-hover: #96102b;
-
-  /* Status: text/icon colour on paper; banners use a ~10% tint of the same hue. */
-  --danger:  #b3261e;
-  --warning: #b07a12;
-  --success: #4a6b3a;
-  --info:    #3b4a5c;
-
-  /* Type */
-  --font-sans: 'Zen Kaku Gothic New', 'Hiragino Sans', 'Noto Sans JP', system-ui, sans-serif;
-  --font-sans-tw: 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', 'Zen Kaku Gothic New', system-ui, sans-serif;
-  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-  --fs-xs: 10.5px;      /* tiny captions, badges */
-  --fs-sm: 11px;        /* captions, units, status bar */
-  --fs-md: 11.5px;      /* body, controls */
-  --fs-lg: 13px;        /* panel titles, brand */
-  --fs-xl: 15px;        /* modal titles */
-
-  /* Density: Dense */
-  --row:     22px;      /* control + list row height */
+  /* ---- Density: Dense ----------------------------------------------------------------------------------------- */
+  --row: 22px;                                /* control + list row height */
   --header-h: 32px;
   --footer-h: 22px;
-  --pad:      8px;      /* panel padding */
-  --gap:      4px;      /* between rows */
-  --section:  6px;      /* above/below a section rule */
-  --panel-left:  220px;
+  --pad: 8px;                                 /* panel padding */
+  --gap: 4px;                                 /* between rows */
+  --section: 6px;                             /* above/below a section rule */
+  --panel-left: 220px;
   --panel-right: 240px;
 
-  --radius: 2px;
-  --dur: .15s;
-
-  font-family: var(--font-sans);
-  font-size: var(--fs-md);
-  color: var(--ink);
-  background: var(--paper);
+  /* The app says which schemes its palette fills; the browser's own controls (scrollbars, date pickers) follow. */
+  color-scheme: light dark;
+  font-family: var(--font-ui);
+  font-size: var(--body-size);
   -webkit-font-smoothing: antialiased;
 }
 
-/* Traditional Chinese: Taiwan glyph forms; the Japanese face would draw kanji forms. */
-:root:lang(zh-Hant), [lang="zh-Hant"] { font-family: var(--font-sans-tw); }
+:root:lang(ja), [lang='ja'] { font-family: var(--font-ui-ja); }
+:root:lang(zh-Hant), [lang='zh-Hant'] { font-family: var(--font-ui-zh); }

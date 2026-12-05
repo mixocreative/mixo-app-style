@@ -1,28 +1,32 @@
 # mixo-app-style
 
-House UI style for Mixo apps and tools (mixomesh, mixosupports, …): unbleached paper, warm grey
-ink, hairlines, one red, flat, dense. Packaged as an agent skill for Claude Code and Codex.
+How Mixo apps and tools are designed (any mixo<Name> app): flat plates and hairlines, instrument-like keys,
+Atkinson Hyperlegible Next for words and Roboto Mono for numbers, dense. Colour is a set of roles, never fixed
+values: each app fills them with its own palette, light, dark or both. Packaged as an agent skill for Claude Code
+and Codex.
 
 | File | What |
 |---|---|
-| `SKILL.md` | The skill: rules, colour roles, how to apply to a new app or add a style switch |
-| `tokens.css` | Palette, type, density tokens |
-| `base.css` | Components at Dense density (buttons, segmented, fields, lists, header, footer) |
-| `preview.html` | Open in a browser to see everything together |
+| `SKILL.md` | The skill: the wordmark rule, fonts, text styles, colour roles, keys, 3D tool rules, how to apply it |
+| `tokens.css` | Type, text styles, geometry, density, and the list of colour roles. No colour values |
+| `palette.example.css` | One palette, light and dark, to start from. An example, not the rule |
+| `base.css` | Components (keys, segmented, panels, fields, lists, header, footer), role tokens only |
+| `preview.html` | Every component on one page, with a System / Light / Dark switch |
+| `wordmark/make_wordmark.py` | Makes an app's wordmark: emblem + `mixo` upright + the name in italic, outlined |
+| `wordmark/emblem.svg` | The Mixo emblem the generator puts first |
+| `wordmark/mixodental.svg` | Example output |
 
 ## Quick start for humans (no AI needed)
 
-- **Prerequisites:** none to use it. PowerShell 7 (for `install.ps1`) or bash (for `install.sh`) to link it into agents.
+- **Prerequisites:** none to use the CSS. Python 3 with `fonttools` (`pip install fonttools`) and the two Atkinson
+  Hyperlegible Next variable fonts to make a wordmark. PowerShell 7 or bash to link the skill into agents.
 - **Install on this machine:** the one real folder is `S:\ai\skills\mixo-app-style`, linked into the agent folders by
   `pwsh -File S:\ai\skills\skills-hub\hub.ps1 doctor -Fix`. Use `install.ps1` only on another machine.
-- **Build / test:** nothing to build, no automated tests. The check is visual: open `preview.html` in a browser.
-- **Use in an app:** copy `tokens.css` and `base.css` into the app and import them; never re-type the values.
-  `SKILL.md` section "New app" and "Adding to an existing app (style switch)" give the steps.
-- **Where to look first:**
-  - `tokens.css`: the palette, type and density values. The single source of truth.
-  - `base.css`: the components built from those tokens.
-  - `SKILL.md`: colour roles ("most common mistake"), 3D viewport tool rules, common mistakes.
-  - `preview.html`: every component on one page.
+- **Build / test:** nothing to build, no automated tests. The check is visual: open `preview.html` and look at it in
+  Light and in Dark.
+- **Use in an app:** copy `tokens.css`, write the app's palette (from `palette.example.css`), copy `base.css`; load
+  them in that order. `SKILL.md` "New app" gives the steps.
+- **Make a wordmark:** `python wordmark/make_wordmark.py Dental mixodental.svg`.
 - **Changing it:** see [`MAINTAINING.md`](MAINTAINING.md).
 
 ## Install
@@ -39,10 +43,11 @@ cd mixo-app-style
 
 Update everywhere with `git pull`.
 
-## Font
+## Fonts
 
-Zen Kaku Gothic New (SIL Open Font License 1.1). Apps bundle the woff2 files (400, 500) with the
-licence; `preview.html` loads it from Google Fonts for convenience only.
+Atkinson Hyperlegible Next (SIL Open Font License 1.1) and Roboto Mono (Apache 2.0). Apps bundle the woff2 files
+with the licences; `preview.html` loads them from Google Fonts for convenience only. Japanese and Chinese come from
+the reader's machine.
 
 ## Licence
 
