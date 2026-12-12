@@ -171,6 +171,30 @@ Every Mixo app ships en, zh-Hant and ja, and picks the language the same way. Co
 - **Apply** to `document.documentElement.lang` too (screen readers and the zh/ja font choice in `--font-ui-zh` read it).
 - The language picker sits in the header; its option labels are each language's own name (English, 繁體中文, 日本語).
 
+## The Industrial look (instrument / FUI variant)
+
+Owner's direction, 2026-12-12, first shipped as 3DGEN's default look. A **variant** an app may choose, not a replacement for
+the rules above: it keeps the roles, the fonts and the one-primary rule, and changes surfaces, edges and ornament. References:
+Teenage Engineering hardware (OP-1, Field) and **FUI** ("fictional user interface", sci-fi HUDs; also called cassette
+futurism, graphic realism, technical-instrument UI) - readouts, registration marks, tick dials, segmented bars.
+
+| Thing | Industrial |
+|---|---|
+| Page (`--paper`) | very light beige-grey (3DGEN: `#f7f6f2`); never a dark putty, never pure white |
+| Plate (`--surface`) | a shade lighter (`#fcfbf9`); recessed slots and inputs one shade darker (`#efede8`) |
+| Edges | **1.5px** in `--ink` (charcoal `#1a1a1a`) on every module and key; `--line` 1px only for dividers inside a module |
+| Corners | modules 10px, keys and inputs 6px; pills only for LED dots |
+| Keys | one treatment for every key: 1.5px ink edge, a **bottom lip** `0 2px 0 var(--ink)`, pressed = `translateY(1px)` + 1px lip. **Every key carries an icon** with its word (icon-only keys keep the word for the screen reader) |
+| Main action | `--primary` = signal red (`#d92b2b`), still **one per view**; red also = the wordmark and live indicators. Gold is not used in this look |
+| Hero module | the one work area of a screen: dot grid `radial-gradient(<dot> 1px, transparent 1px) 0 0 / 16px 16px` and a short red bar on its left edge |
+| Readouts | small number-face lines `LABEL  value` (engine, photos 2 / 8, jobs 3), **in the screen's language** (no English decoration on a zh/ja screen), muted label, ink value |
+| Ornament | `+` registration crosshairs at module corners, segmented block bars for progress `[■■■□□]`, tick marks on any dial; sparingly, never on dense lists |
+| Status | LED dots: ready green, pending amber, off stone grey; the word beside it carries the meaning |
+| Dialogs | a detachable module: 1.5px edge, a header bar with the title, a 3px lip under it |
+
+The lip is this look's one exception to "no shadows": it is a hard edge, not a blur. Ship it as its own stylesheet loaded
+last and scoped `:root[data-ui-style="industrial"]`, re-valuing the roles; the app's other looks stay pixel-identical.
+
 ## New app
 
 1. Copy `tokens.css`, then write the app's palette (start from `palette.example.css`; fill every role in every scheme
