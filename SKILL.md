@@ -1,6 +1,6 @@
 ---
 name: mixo-app-style
-description: Use when building, restyling, or reviewing the UI of a Mixo app or tool (any mixo<Name> app - 3D-print prep, editors, desktop-style web tools from mixocreative), when making or changing a Mixo app's logo or wordmark, when asked for "Mixo app style", "our UI style", "our app design", "dense/compact UI", "light or dark theme" for an app, or when adding a style switch between an app's old look and the Mixo style. Not for Mixo marketing pages or sites (that is Mixo-web).
+description: Use when building, restyling, or reviewing the UI of a Mixo app or tool (any mixo<Name> app - 3D-print prep, editors, desktop-style web tools from mixocreative), when making or changing a Mixo app's logo or wordmark, when asked for "Mixo app style", "our UI style", "our app design", "dense/compact UI", "light or dark theme" for an app, choosing between the Flat and the Industrial (Teenage Engineering / FUI instrument) look, hover or pressed colours, or when adding a style switch between an app's old look and the Mixo style. Not for Mixo marketing pages or sites (that is Mixo-web).
 ---
 
 # Mixo App Style
@@ -16,6 +16,34 @@ roles only) in this folder: copy them, never re-derive values. `palette.example.
 dark) to start from; it is an example, not the rule. The wordmark comes from `wordmark/make_wordmark.py`.
 
 **Not Mixo-web.** Mixo-web is the marketing-site shell. Do not borrow its palette, fonts or theme toggle for an app.
+
+## Pick a look first
+
+Two looks share the roles, fonts, text styles, one-primary rule and hover rule below. **Ask the owner which one** for a
+new app (an existing app keeps the look it ships unless told otherwise), and say which one a review checked against.
+
+| Look | Feels like | Edges and keys | Where it is written |
+|---|---|---|---|
+| **Flat** (the default) | a quiet studio tool: flat plates, hairlines, dense | 1px hairlines, square plates, 3px keys, no shadow | everything below this section, `tokens.css` + `base.css` |
+| **Industrial** | Teenage Engineering hardware, FUI instrument | 1.5px ink edges, 6/10px corners, keys with a bottom lip and an icon each, red main action, readouts | "The Industrial look" below, on top of Flat |
+
+An app may ship both behind a style switch ("Adding to an existing app"); one is the default, the other a choice the
+person makes and the device keeps.
+
+## Hover, pressed and chosen states (every look)
+
+Owner's rule, 2026-12-13, after a hero key went ink-on-ink on hover and every check passed it.
+
+- **A rule that changes a key's fill also sets its words and its icon colour, in the same rule.** A hover rule written for
+  one look (an ink fill under white words) is inherited by a look whose words are ink: the words vanish.
+- On any state, words keep **4.5:1** against the fill and icons **3:1**. A state must never take the words' own role as
+  its fill (`--ink` fill under `--ink` words, `--primary` fill under `--primary` words).
+- Hover is a small move: one surface step (`--surface` -> `--sunken`), an underline, or the primary's `--primary-hover`.
+  Never invert a large tile or hero on hover; inversion is the **pressed / chosen** state of a toggle or segment only.
+- A hero on a pattern (dot grid, marks) keeps the pattern on hover and changes only the plate under it.
+- **Check it with the real mouse:** hover every key, tile and tab on every screen and measure the words and icon on what
+  is drawn then. A resting-page contrast check cannot see hover, and most skip text on a gradient - which is exactly
+  where a hero sits. (3DGEN: `scripts/industrial_audit.py` `hover_findings`, run on every screen of the inventory walk.)
 
 ## The wordmark
 
@@ -180,8 +208,9 @@ futurism, graphic realism, technical-instrument UI) - readouts, registration mar
 
 | Thing | Industrial |
 |---|---|
-| Page (`--paper`) | very light beige-grey (3DGEN: `#f7f6f2`); never a dark putty, never pure white |
-| Plate (`--surface`) | a shade lighter (`#fcfbf9`); recessed slots and inputs one shade darker (`#efede8`) |
+| Page (`--paper`) | very light beige (3DGEN: `#fbfaf8`, made lighter on the owner's word 2026-12-13); never a dark putty |
+| Plate (`--surface`) | white (`#ffffff`): the 1.5px ink edge, not the shade, separates it from the page; recessed slots and inputs one shade darker (`#f3f2ee`) |
+| Scheme | light only by default: the owner rejected a dark Industrial (3DGEN, 2026-12-13). Ship dark only when asked |
 | Edges | **1.5px** in `--ink` (charcoal `#1a1a1a`) on every module and key; `--line` 1px only for dividers inside a module |
 | Corners | modules 10px, keys and inputs 6px; pills only for LED dots |
 | Keys | one treatment for every key: 1.5px ink edge, a **bottom lip** `0 2px 0 var(--ink)`, pressed = `translateY(1px)` + 1px lip. **Every key carries an icon** with its word (icon-only keys keep the word for the screen reader) |
@@ -252,5 +281,9 @@ Keep the old look as **Original**; add **New** = this style.
 | Saving the detected language on first load | save only in the language menu's change handler (`locale.ts`) |
 | Reading only `navigator.language` | walk `navigator.languages` in order (`pickLocale`) |
 | A selector list ending in a comma | it swallows the next rule; delete the comma |
+| A hover that sets `background` and not `color` | set both in the same rule; check with the mouse on every look |
+| An ink or primary fill on hover under words of the same role | one surface step on hover; inversion only for chosen / pressed |
+| A contrast check of the page at rest called "done" | hover every key with the real mouse and measure again |
+| Building without saying which look | ask: Flat or Industrial ("Pick a look first") |
 
 Preview of the components in both schemes: open `preview.html` and use its System / Light / Dark switch.
